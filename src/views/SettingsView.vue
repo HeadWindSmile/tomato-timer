@@ -23,7 +23,7 @@
         <span class="val">{{ s.longBreakDuration }}</span>
       </div>
       <div class="setting-row">
-        <label>长休息间隔（番茄数）</label>
+        <label>长休息间隔</label>
         <input type="range" min="2" max="10" step="1"
           v-model.number="s.longBreakInterval" />
         <span class="val">{{ s.longBreakInterval }}</span>
@@ -80,49 +80,87 @@ onMounted(() => { store.load() })
 
 <style scoped>
 .settings-view {
-  padding: 20px;
+  padding: 18px;
 }
 
 .settings-header {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0,245,212,0.3);
 }
 
 .setting-group {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  border: 1px solid var(--border);
 }
 
 .group-title {
-  font-size: 13px;
+  font-size: 10px;
   color: var(--text-dim);
   margin-bottom: 10px;
   font-weight: 600;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .setting-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: var(--radius-sm);
+  transition: background var(--ease-fast);
+}
+
+.setting-row:hover {
+  background: rgba(255,255,255,0.02);
 }
 
 .setting-row label {
   flex: 1;
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--text);
 }
 
 .setting-row input[type="range"] {
-  width: 100px;
-  accent-color: var(--tomato);
+  width: 90px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+  border-radius: 2px;
+  outline: none;
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(247,37,133,0.5);
+  cursor: pointer;
+  transition: box-shadow var(--ease-normal);
+}
+
+.setting-row input[type="range"]:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 10px rgba(247,37,133,0.7);
 }
 
 .val {
-  font-size: 14px;
-  color: var(--tomato);
-  min-width: 30px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--neon-pink);
+  min-width: 36px;
   text-align: right;
+  text-shadow: 0 0 6px rgba(247,37,133,0.4);
 }
 </style>

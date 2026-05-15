@@ -33,26 +33,30 @@ function handleAdd(title, estimated) {
 
 <style scoped>
 .todo-list {
-  padding: 0 20px 16px;
+  padding: 0 18px 14px;
 }
 
 .section-title {
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 600;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: var(--text-dim);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .items {
-  margin-top: 10px;
-  max-height: 200px;
+  margin-top: 8px;
+  max-height: 280px;
   overflow-y: auto;
+  scroll-behavior: smooth;
 }
 
 .empty {
   text-align: center;
   padding: 24px 0;
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: 12px;
+  font-style: italic;
 }
 </style>

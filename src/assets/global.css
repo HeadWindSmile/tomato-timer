@@ -5,21 +5,52 @@
 }
 
 :root {
-  --bg: #2C1E16;
-  --surface: #3E2E24;
-  --surface-light: #4E3E34;
-  --text: #F5EDE5;
-  --text-dim: #A09080;
-  --tomato: #E08850;
-  --tomato-dark: #C87038;
-  --green: #7EA06E;
-  --blue: #6E9EA0;
-  --border: rgba(255,255,255,0.06);
-  --radius: 8px;
+  /* 赛博朋克霓虹配色 */
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-light: #1a1a2e;
+  --text: #e0e0f0;
+  --text-dim: #6a6a8a;
+
+  --neon-cyan: #00f5d4;
+  --neon-pink: #f72585;
+  --neon-purple: #7209b7;
+  --neon-blue: #4361ee;
+  --neon-green: #06d6a0;
+  --neon-orange: #fb8500;
+
+  --tomato: var(--neon-pink);
+  --tomato-dark: #c9186e;
+  --green: var(--neon-cyan);
+  --blue: var(--neon-blue);
+
+  --border: rgba(255,255,255,0.04);
+
+  /* 圆角体系 */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* 发光效果 */
+  --glow-cyan: 0 0 10px rgba(0,245,212,0.5), 0 0 20px rgba(0,245,212,0.2);
+  --glow-pink: 0 0 10px rgba(247,37,133,0.5), 0 0 20px rgba(247,37,133,0.2);
+  --glow-blue: 0 0 10px rgba(67,97,238,0.5), 0 0 20px rgba(67,97,238,0.2);
+  --glow-purple: 0 0 10px rgba(114,9,183,0.5), 0 0 20px rgba(114,9,183,0.2);
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.6);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.7);
+
+  /* 过渡 */
+  --ease-fast: 150ms;
+  --ease-normal: 200ms;
+  --ease-slow: 300ms;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-family: 'Rajdhani', 'Microsoft YaHei', sans-serif;
   background: var(--bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -39,6 +70,7 @@ input {
   border: none;
 }
 
+/* 霓虹滚动条 */
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -46,6 +78,15 @@ input {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.15);
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
   border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* 全局焦点环 */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--neon-cyan), var(--glow-cyan);
 }

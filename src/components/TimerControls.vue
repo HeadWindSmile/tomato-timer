@@ -5,10 +5,7 @@
       class="btn primary"
       @click="$emit('start')"
     >
-      <svg v-if="!isPaused" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-        <polygon points="6,3 17,10 6,17" />
-      </svg>
-      <svg v-else width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
         <polygon points="6,3 17,10 6,17" />
       </svg>
     </button>
@@ -37,7 +34,7 @@ defineEmits(['start', 'pause', 'reset'])
 <style scoped>
 .controls {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   align-items: center;
   justify-content: center;
   margin-top: 8px;
@@ -48,31 +45,50 @@ defineEmits(['start', 'pause', 'reset'])
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all var(--ease-normal);
   color: var(--text);
 }
 
 .btn.primary {
-  width: 64px;
-  height: 64px;
-  background: var(--tomato);
-  box-shadow: 0 4px 20px rgba(224,136,80,0.3);
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--neon-pink), #b5179e);
+  box-shadow: 0 0 15px rgba(247,37,133,0.4), 0 4px 12px rgba(0,0,0,0.4);
+  animation: neon-pulse 4s ease-in-out infinite;
 }
 
 .btn.primary:hover {
-  background: var(--tomato-dark);
-  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(247,37,133,0.6), 0 4px 16px rgba(0,0,0,0.5);
+  transform: scale(1.06);
+}
+
+.btn.primary:active {
+  transform: scale(0.95);
 }
 
 .btn.secondary {
-  width: 40px;
-  height: 40px;
-  background: var(--surface);
+  width: 38px;
+  height: 38px;
+  background: var(--surface-light);
   color: var(--text-dim);
+  border: 1px solid var(--border);
 }
 
 .btn.secondary:hover {
-  background: var(--surface-light);
-  color: var(--text);
+  color: var(--neon-cyan);
+  border-color: rgba(0,245,212,0.2);
+  box-shadow: 0 0 10px rgba(0,245,212,0.15);
+}
+
+.btn.secondary:active {
+  transform: scale(0.95);
+}
+
+.btn.secondary:hover svg {
+  transform: rotate(-90deg);
+}
+
+.btn.secondary svg {
+  transition: transform var(--ease-normal);
 }
 </style>

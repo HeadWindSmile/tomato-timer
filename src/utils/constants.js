@@ -11,7 +11,7 @@ export const MODE_LABELS = {
 }
 
 export const MODE_COLORS = {
-  [MODES.POMODORO]: '#E08850',
-  [MODES.SHORT_BREAK]: '#7EA06E',
-  [MODES.LONG_BREAK]: '#6E9EA0'
+  [MODES.POMODORO]: '#f72585',
+  [MODES.SHORT_BREAK]: '#00f5d4',
+  [MODES.LONG_BREAK]: '#4361ee'
 }

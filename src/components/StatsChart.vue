@@ -28,7 +28,7 @@ const maxCount = computed(() => {
 })
 
 function barHeight(count) {
-  if (count === 0) return '0%'
+  if (count === 0) return '2px'
   return `${Math.max((count / maxCount.value) * 100, 8)}%`
 }
 </script>
@@ -36,11 +36,11 @@ function barHeight(count) {
 <style scoped>
 .stats-chart {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-end;
   justify-content: space-between;
-  height: 120px;
-  padding: 0 8px;
+  height: 110px;
+  padding: 0 4px;
 }
 
 .bar-wrapper {
@@ -49,12 +49,18 @@ function barHeight(count) {
   flex-direction: column;
   align-items: center;
   height: 100%;
-  gap: 6px;
+  gap: 5px;
+}
+
+.bar-wrapper:hover .bar-fill {
+  filter: brightness(1.3);
+  box-shadow: 0 0 10px rgba(0,245,212,0.4);
 }
 
 .bar-label {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-dim);
+  font-weight: 500;
 }
 
 .bar-track {
@@ -66,22 +72,26 @@ function barHeight(count) {
 }
 
 .bar-fill {
-  width: 70%;
-  max-width: 32px;
-  min-height: 0;
-  background: var(--tomato);
-  border-radius: 4px 4px 0 0;
+  width: 60%;
+  max-width: 24px;
+  min-height: 2px;
+  background: linear-gradient(180deg, var(--neon-cyan), var(--neon-blue));
+  border-radius: 4px 4px 2px 2px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  transition: height 0.4s ease;
+  transition: all var(--ease-slow);
   position: relative;
+  box-shadow: 0 0 4px rgba(0,245,212,0.2);
 }
 
 .bar-value {
-  font-size: 10px;
+  font-size: 9px;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
   color: #fff;
-  margin-top: -16px;
   position: absolute;
+  transform: translateY(calc(-100% - 4px));
+  text-shadow: 0 0 4px rgba(0,245,212,0.6);
 }
 </style>
